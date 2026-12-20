@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Token Arcade - Play Free HTML5 Games & Earn Points</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; line-height: 1.6; }
+    header { background: #1e293b; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #38bdf8; }
+    .logo { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
+    .wallet { background: #0f172a; padding: 8px 15px; border-radius: 20px; border: 1px solid #facc15; color: #facc15; font-weight: bold; }
+    .hero { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+    .hero h1 { font-size: 2rem; margin-bottom: 10px; color: #ffffff; }
+    .hero p { color: #94a3b8; max-width: 600px; margin: 0 auto 20px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 0 20px; }
+    .game-box { background: #1e293b; border-radius: 12px; padding: 25px; text-align: center; border: 1px solid #334155; margin-bottom: 30px; }
+    .game-box h2 { color: #38bdf8; margin-bottom: 10px; }
+    .tap-btn { background: #22c55e; color: #fff; border: none; padding: 15px 35px; font-size: 1.2rem; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+    .tap-btn:active { transform: scale(0.95); }
+    .ad-btn { background: #f59e0b; color: #000; border: none; padding: 10px 20px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 15px; margin-left: 10px; }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 20px; }
+    .card { background: #1e293b; padding: 20px; border-radius: 10px; border: 1px solid #334155; text-align: center; }
+    .card h3 { margin-bottom: 8px; color: #e2e8f0; }
+    .card p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 12px; }
+    .play-small { background: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    footer { text-align: center; padding: 25px 20px; background: #1e293b; margin-top: 40px; font-size: 0.85rem; color: #94a3b8; border-top: 1px solid #334155; }
+    footer a { color: #38bdf8; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎮 Token Arcade</div>
+    <div class="wallet">🪙 Coins: <span id="coinCount">100</span></div>
+  </header>
+
+  <section class="hero">
+    <h1>Play Free Social Arcade Games</h1>
+    <p>Enjoy fun HTML5 mini-games, collect virtual arcade tokens, and compete on the daily leaderboard!</p>
+  </section>
+
+  <div class="container">
+    <div class="game-box">
+      <h2>⚡ Quick Tap Challenge (Demo Game)</h2>
+      <p>Tap the button below to score points and earn free virtual tokens!</p>
+      <p style="margin-top:10px; font-size:1.1rem;">Current Score: <strong id="score">0</strong></p>
+      <button class="tap-btn" onclick="playGame()">TAP TO SCORE (+10 Coins)</button>
+      <button class="ad-btn" onclick="watchAd()">📺 Watch Ad (+50 Coins)</button>
+    </div>
+
+    <h2 style="margin-bottom: 10px;">🕹️ Upcoming Arcade Games</h2>
+    <div class="games-grid">
+      <div class="card">
+        <h3>Space Runner</h3>
+        <p>Dodge asteroids and collect star tokens.</p>
+        <button class="play-small" onclick="alert('Space Runner launching soon!')">Coming Soon</button>
+      </div>
+      <div class="card">
+        <h3>Puzzle Master</h3>
+        <p>Solve fast tile puzzles to win bonus points.</p>
+        <button class="play-small" onclick="alert('Puzzle Master launching soon!')">Coming Soon</button>
+      </div>
+      <div class="card">
+        <h3>Cricket Super Over</h3>
+        <p>Hit sixes in 6 balls and top the leaderboard.</p>
+        <button class="play-small" onclick="alert('Cricket Super Over launching soon!')">Coming Soon</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Token Arcade. Free-to-Play Social Gaming Platform (18+ Only).</p>
+    <p style="margin-top: 8px;">
+      <a href="#about">About Us</a> |
+      <a href="#privacy">Privacy Policy</a> |
+      <a href="#terms">Terms & Conditions</a> |
+      <a href="#contact">Contact Us</a>
+    </p>
+  </footer>
+
+  <script>
+    let coins = 100;
+    let score = 0;
+
+    function playGame() {
+      score += 1;
+      coins += 10;
+      document.getElementById('score').innerText = score;
+      document.getElementById('coinCount').innerText = coins;
+    }
+
+    function watchAd() {
+      alert("Ad Reward Claimed! +50 Virtual Coins added to your wallet.");
+      coins += 50;
+      document.getElementById('coinCount').innerText = coins;
+    }
+  </script>
+
+</body>
+</html>
